@@ -1,0 +1,91 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <!-- Left Column: Simulation -->
+    <div class="lg:col-span-2 space-y-6">
+        <div class="bg-slate-900 border border-slate-700 rounded-lg p-1 relative overflow-hidden glow-border min-h-[500px] flex">
+            <!-- Canvas container -->
+            <div class="w-full h-[500px] bg-slate-900 relative">
+                <canvas id="simCanvas" class="absolute inset-0 w-full h-full"></canvas>
+                <div class="absolute top-4 left-4 pointer-events-none">
+                    <p class="text-cyan-neon font-mono text-sm tracking-widest uppercase">Visual Telemetry</p>
+                    <p class="text-gray-500 font-mono text-xs">AetherGrav Simulator v1.0</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="bg-slate-800/80 border border-slate-700 rounded-lg p-5">
+            <h2 class="text-lg font-bold text-white uppercase tracking-widest mb-4 flex items-center gap-2">
+                <svg class="w-5 h-5 text-cyan-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
+                Field Controls
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div>
+                    <label class="flex justify-between text-xs uppercase tracking-wider text-gray-400 mb-2">
+                        <span>Upward Force</span>
+                        <span class="text-cyan-neon font-mono" id="forceVal">0.50</span>
+                    </label>
+                    <input type="range" id="forceSlider" min="0" max="2" step="0.05" value="0.5" class="w-full accent-cyan-neon">
+                </div>
+                <div>
+                    <label class="flex justify-between text-xs uppercase tracking-wider text-gray-400 mb-2">
+                        <span>Field Frequency</span>
+                        <span class="text-cyan-neon font-mono" id="freqVal">0.050</span>
+                    </label>
+                    <input type="range" id="freqSlider" min="0" max="0.3" step="0.01" value="0.05" class="w-full accent-cyan-neon">
+                </div>
+                <div>
+                    <label class="flex justify-between text-xs uppercase tracking-wider text-gray-400 mb-2">
+                        <span>Particle Mass</span>
+                        <span class="text-cyan-neon font-mono" id="massVal">1.0</span>
+                    </label>
+                    <input type="range" id="massSlider" min="0.1" max="5" step="0.1" value="1.0" class="w-full accent-cyan-neon">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Column: Recent Tests Summary -->
+    <div class="space-y-6">
+        <div class="bg-slate-800/50 border border-slate-700 rounded-lg p-5">
+            <h3 class="text-sm font-bold text-gray-300 uppercase tracking-widest mb-4 flex items-center gap-2 border-b border-slate-700 pb-2">
+                <svg class="w-4 h-4 text-cyan-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                Recent Logs
+            </h3>
+            
+            <% if (recentExperiments && recentExperiments.length > 0) { %>
+                <div class="space-y-3">
+                    <% recentExperiments.forEach(exp => { %>
+                        <a href="/experiments/<%= exp._id %>" class="block bg-slate-900 border border-slate-700 hover:border-cyan-neon/50 rounded p-3 transition-colors group">
+                            <div class="flex justify-between items-start mb-1">
+                                <h4 class="text-sm font-bold text-white uppercase tracking-wide truncate group-hover:text-cyan-neon transition-colors pr-2"><%= exp.title %></h4>
+                                <% if(exp.status === 'Stable Levitation') { %>
+                                    <span class="w-2 h-2 rounded-full bg-green-500 flex-shrink-0 mt-1 shadow-[0_0_5px_#22c55e]"></span>
+                                <% } else if (exp.status === 'Field Collapse') { %>
+                                    <span class="w-2 h-2 rounded-full bg-red-500 flex-shrink-0 mt-1 shadow-[0_0_5px_#ef4444] animate-pulse"></span>
+                                <% } else { %>
+                                    <span class="w-2 h-2 rounded-full bg-yellow-500 flex-shrink-0 mt-1 shadow-[0_0_5px_#eab308]"></span>
+                                <% } %>
+                            </div>
+                            <div class="flex justify-between text-[10px] uppercase tracking-widest text-gray-500 font-mono mt-2">
+                                <span>G: <%= exp.gravityVector %></span>
+                                <span>STB: <%= exp.stabilityIndex %>%</span>
+                            </div>
+                        </a>
+                    <% }) %>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-700 text-center">
+                    <a href="/experiments" class="text-xs text-cyan-neon hover:text-white uppercase tracking-wider transition-colors">View All Protocols &rarr;</a>
+                </div>
+            <% } else { %>
+                <p class="text-xs text-gray-500 italic text-center py-4">No recent test data available.</p>
+            <% } %>
+        </div>
+    </div>
+</div>
+
+<script src="/js/simulator.js"></script>
+
+<%- include('partials/footer') %>

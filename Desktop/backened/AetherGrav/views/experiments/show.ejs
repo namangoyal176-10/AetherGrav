@@ -1,0 +1,103 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<div class="max-w-4xl mx-auto">
+    <div class="mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+        <div class="flex items-center gap-3 w-full sm:w-auto">
+            <a href="/experiments" class="text-cyan-neon hover:text-white transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+            </a>
+            <h1 class="text-2xl font-bold glow-text uppercase tracking-widest truncate">Telemetry: <%= experiment.title %></h1>
+        </div>
+        <div class="flex gap-3">
+            <a href="/experiments/<%= experiment._id %>/edit" class="glow-btn px-4 py-1.5 rounded text-sm uppercase tracking-wider">Calibrate</a>
+            <form action="/experiments/<%= experiment._id %>?_method=DELETE" method="POST" onsubmit="return confirm('Initiate emergency purge of this protocol?');">
+                <button type="submit" class="glow-btn-danger px-4 py-1.5 rounded text-sm uppercase tracking-wider">Purge</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Main Stats -->
+        <div class="lg:col-span-2 space-y-6">
+            <div class="bg-slate-900 border border-slate-700 rounded-lg p-6 relative overflow-hidden glow-border">
+                <!-- Background Grid -->
+                <div class="absolute inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:2rem_2rem] opacity-20"></div>
+                
+                <div class="relative z-10 grid grid-cols-2 gap-8">
+                    <div>
+                        <p class="text-xs text-cyan-neon uppercase tracking-widest mb-1">Gravity Vector</p>
+                        <div class="flex items-baseline gap-2">
+                            <span class="text-4xl font-light text-white font-mono"><%= experiment.gravityVector %></span>
+                            <span class="text-sm text-gray-500 font-mono">G</span>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-xs text-cyan-neon uppercase tracking-widest mb-1">Resonance</p>
+                        <div class="flex items-baseline gap-2">
+                            <span class="text-4xl font-light text-white font-mono"><%= experiment.frequencyGHz %></span>
+                            <span class="text-sm text-gray-500 font-mono">GHz</span>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-xs text-cyan-neon uppercase tracking-widest mb-1">Stability</p>
+                        <div class="flex items-center gap-4">
+                            <span class="text-4xl font-light text-white font-mono"><%= experiment.stabilityIndex || 0 %></span>
+                            <span class="text-sm text-gray-500 font-mono">%</span>
+                        </div>
+                        <div class="w-full bg-slate-800 h-2 rounded mt-2 overflow-hidden">
+                            <div class="h-full bg-cyan-neon <%= experiment.stabilityIndex > 80 ? 'bg-green-500 shadow-[0_0_8px_#22c55e]' : (experiment.stabilityIndex < 30 ? 'bg-red-500 shadow-[0_0_8px_#ef4444] animate-pulse' : 'bg-yellow-500 shadow-[0_0_8px_#eab308]') %>" style="width: <%= experiment.stabilityIndex || 0 %>%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-xs text-cyan-neon uppercase tracking-widest mb-1">Status</p>
+                        <div class="mt-2 inline-block px-3 py-1 rounded border <%= experiment.status === 'Stable Levitation' ? 'border-green-500 text-green-400 bg-green-900/20 shadow-[0_0_10px_inset_rgba(34,197,94,0.3)]' : (experiment.status === 'Field Collapse' ? 'border-red-500 text-red-400 bg-red-900/20 shadow-[0_0_10px_inset_rgba(239,68,68,0.3)]' : 'border-yellow-500 text-yellow-400 bg-yellow-900/20 shadow-[0_0_10px_inset_rgba(234,179,8,0.3)]') %>">
+                            <span class="text-sm uppercase tracking-widest font-bold"><%= experiment.status || 'Unknown' %></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notes Output -->
+            <div class="bg-slate-800/50 border border-slate-700 rounded-lg p-5">
+                <h3 class="text-sm text-gray-400 uppercase tracking-widest mb-3 flex items-center gap-2">
+                    <svg class="w-4 h-4 text-cyan-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    Field Notes
+                </h3>
+                <div class="bg-slate-900 p-4 rounded border border-slate-700/50 font-mono text-sm text-gray-300 min-h-[100px] whitespace-pre-wrap"><%= experiment.notes || 'No field notes recorded.' %></div>
+            </div>
+        </div>
+
+        <!-- Sidebar Meta -->
+        <div class="space-y-6">
+            <div class="bg-slate-800/50 border border-slate-700 rounded-lg p-5">
+                <h3 class="text-sm text-gray-400 uppercase tracking-widest mb-4">Target Metadata</h3>
+                
+                <div class="space-y-4 text-sm">
+                    <div>
+                        <p class="text-slate-500 uppercase text-[10px] tracking-wider mb-1">Protocol ID</p>
+                        <p class="font-mono text-cyan-neon break-all"><%= experiment._id %></p>
+                    </div>
+                    <div>
+                        <p class="text-slate-500 uppercase text-[10px] tracking-wider mb-1">Lead Researcher</p>
+                        <p class="font-mono text-white"><%= experiment.researcherName %></p>
+                    </div>
+                    <div>
+                        <p class="text-slate-500 uppercase text-[10px] tracking-wider mb-1">Material Composition</p>
+                        <p class="font-mono text-white"><%= experiment.materialTested || 'Unknown' %></p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-700">
+                        <p class="text-slate-500 uppercase text-[10px] tracking-wider mb-1">Initiated</p>
+                        <p class="font-mono text-gray-400"><%= new Date(experiment.createdAt).toLocaleString() %></p>
+                    </div>
+                    <div>
+                        <p class="text-slate-500 uppercase text-[10px] tracking-wider mb-1">Last Calibration</p>
+                        <p class="font-mono text-gray-400"><%= new Date(experiment.updatedAt).toLocaleString() %></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

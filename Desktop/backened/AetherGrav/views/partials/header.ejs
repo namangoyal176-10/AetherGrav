@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AetherGrav Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        slate: {
+                            900: '#0f172a',
+                            800: '#1e293b',
+                        },
+                        cyan: {
+                            neon: '#00f2fe',
+                        }
+                    },
+                    boxShadow: {
+                        'neon': '0 0 10px #00f2fe, 0 0 20px #00f2fe',
+                    },
+                    fontFamily: {
+                        mono: ['Courier New', 'Courier', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0f172a; /* Deep slate */
+            color: #e2e8f0;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        .glow-text {
+            text-shadow: 0 0 8px #00f2fe;
+            color: #00f2fe;
+        }
+        .glow-border {
+            border: 1px solid #00f2fe;
+            box-shadow: 0 0 8px #00f2fe inset, 0 0 8px #00f2fe;
+        }
+        .glow-btn {
+            border: 1px solid #00f2fe;
+            color: #00f2fe;
+            transition: all 0.3s ease;
+        }
+        .glow-btn:hover {
+            background-color: #00f2fe;
+            color: #0f172a;
+            box-shadow: 0 0 15px #00f2fe;
+        }
+        .glow-btn-danger {
+            border: 1px solid #ff4b4b;
+            color: #ff4b4b;
+            transition: all 0.3s ease;
+        }
+        .glow-btn-danger:hover {
+            background-color: #ff4b4b;
+            color: #0f172a;
+            box-shadow: 0 0 15px #ff4b4b;
+        }
+        .input-scifi {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid #334155;
+            color: #00f2fe;
+            transition: border 0.3s, box-shadow 0.3s;
+        }
+        .input-scifi:focus {
+            outline: none;
+            border-color: #00f2fe;
+            box-shadow: 0 0 8px #00f2fe;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">

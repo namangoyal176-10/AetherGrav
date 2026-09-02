@@ -1,0 +1,69 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-8 border-b border-cyan-neon/20 pb-4 gap-4">
+    <div>
+        <h1 class="text-3xl font-bold glow-text uppercase tracking-widest">Active Protocols</h1>
+        <p class="text-gray-400 mt-2 text-sm">Monitoring all anti-gravity experiments across sectors.</p>
+    </div>
+    <a href="/experiments/new" class="glow-btn px-4 py-2 rounded uppercase text-sm font-bold tracking-wider flex items-center gap-2 whitespace-nowrap">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+        New Experiment
+    </a>
+</div>
+
+<% if (experiments && experiments.length > 0) { %>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <% experiments.forEach(exp => { %>
+            <div class="bg-slate-800/50 border border-slate-700 rounded-lg p-5 relative overflow-hidden group hover:border-cyan-neon/50 transition-colors">
+                <!-- Decorative scan line -->
+                <div class="absolute top-0 left-0 w-full h-1 bg-cyan-neon/20 transform -translate-y-full group-hover:translate-y-[200px] transition-transform duration-1000"></div>
+                
+                <div class="flex justify-between items-start mb-4">
+                    <h2 class="text-xl font-bold text-white uppercase tracking-wide truncate pr-2"><%= exp.title %></h2>
+                    <% if(exp.status === 'Stable Levitation') { %>
+                        <span class="px-2 py-1 text-[10px] uppercase tracking-wider font-bold bg-green-500/20 text-green-400 border border-green-500/30 rounded flex-shrink-0">Stable</span>
+                    <% } else if (exp.status === 'Field Collapse') { %>
+                        <span class="px-2 py-1 text-[10px] uppercase tracking-wider font-bold bg-red-500/20 text-red-400 border border-red-500/30 rounded flex-shrink-0">Collapse</span>
+                    <% } else { %>
+                        <span class="px-2 py-1 text-[10px] uppercase tracking-wider font-bold bg-yellow-500/20 text-yellow-400 border border-yellow-500/30 rounded flex-shrink-0">In Prog</span>
+                    <% } %>
+                </div>
+                
+                <div class="space-y-2 text-sm mb-6">
+                    <div class="flex justify-between border-b border-slate-700 pb-1">
+                        <span class="text-gray-500 uppercase text-xs">Researcher</span>
+                        <span class="text-gray-300 font-mono"><%= exp.researcherName %></span>
+                    </div>
+                    <div class="flex justify-between border-b border-slate-700 pb-1">
+                        <span class="text-gray-500 uppercase text-xs">Gravity Vector</span>
+                        <span class="text-cyan-neon font-mono"><%= exp.gravityVector %>G</span>
+                    </div>
+                    <div class="flex justify-between border-b border-slate-700 pb-1">
+                        <span class="text-gray-500 uppercase text-xs">Stability</span>
+                        <span class="text-gray-300 font-mono"><%= exp.stabilityIndex %>%</span>
+                    </div>
+                </div>
+
+                <div class="flex gap-2 mt-4">
+                    <a href="/experiments/<%= exp._id %>" class="flex-1 flex justify-center items-center bg-slate-700 hover:bg-slate-600 text-white py-1.5 text-xs uppercase tracking-wider rounded transition-colors">Telemetry</a>
+                    <a href="/experiments/<%= exp._id %>/edit" class="flex-1 flex justify-center items-center glow-btn py-1.5 text-xs uppercase tracking-wider rounded">Calibrate</a>
+                    <form action="/experiments/<%= exp._id %>?_method=DELETE" method="POST" class="inline" onsubmit="return confirm('Initiate emergency purge of this protocol?');">
+                        <button type="submit" class="px-3 h-full flex justify-center items-center glow-btn-danger py-1.5 text-xs uppercase tracking-wider rounded" title="Delete">X</button>
+                    </form>
+                </div>
+            </div>
+        <% }) %>
+    </div>
+<% } else { %>
+    <div class="text-center py-20 border-2 border-dashed border-slate-700 rounded-lg">
+        <svg class="mx-auto h-12 w-12 text-slate-500 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+        </svg>
+        <h3 class="text-lg font-medium text-gray-300 uppercase tracking-widest mb-1">No Protocols Found</h3>
+        <p class="text-slate-500 mb-6 text-sm">System databases show zero active experiments.</p>
+        <a href="/experiments/new" class="glow-btn px-4 py-2 rounded uppercase text-sm font-bold tracking-wider inline-block">Initialize First Protocol</a>
+    </div>
+<% } %>
+
+<%- include('../partials/footer') %>

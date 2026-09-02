@@ -1,0 +1,70 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<div class="max-w-2xl mx-auto">
+    <div class="mb-6 flex items-center gap-3">
+        <a href="/experiments" class="text-cyan-neon hover:text-white transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+        </a>
+        <h1 class="text-2xl font-bold glow-text uppercase tracking-widest">Initialize Protocol</h1>
+    </div>
+
+    <div class="bg-slate-800/80 border border-cyan-neon/30 rounded-lg p-6 relative overflow-hidden">
+        <!-- HUD Corners -->
+        <div class="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-cyan-neon rounded-tl"></div>
+        <div class="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-cyan-neon rounded-tr"></div>
+        <div class="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-cyan-neon rounded-bl"></div>
+        <div class="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-cyan-neon rounded-br"></div>
+
+        <form action="/experiments" method="POST" class="space-y-5 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div>
+                    <label class="block text-xs uppercase tracking-wider text-cyan-neon/80 mb-1">Protocol Title</label>
+                    <input type="text" name="title" required class="input-scifi w-full rounded p-2 text-sm" placeholder="e.g. Project Daedalus">
+                </div>
+                <div>
+                    <label class="block text-xs uppercase tracking-wider text-cyan-neon/80 mb-1">Lead Researcher</label>
+                    <input type="text" name="researcherName" required class="input-scifi w-full rounded p-2 text-sm" placeholder="Dr. E. Tyrell">
+                </div>
+                <div>
+                    <label class="block text-xs uppercase tracking-wider text-cyan-neon/80 mb-1">Gravity Vector (G)</label>
+                    <input type="number" step="0.1" name="gravityVector" value="-9.8" class="input-scifi w-full rounded p-2 text-sm" placeholder="-9.8">
+                    <p class="text-[10px] text-gray-500 mt-1">Upward repulsive force</p>
+                </div>
+                <div>
+                    <label class="block text-xs uppercase tracking-wider text-cyan-neon/80 mb-1">Resonance Freq (GHz)</label>
+                    <input type="number" step="0.01" name="frequencyGHz" required class="input-scifi w-full rounded p-2 text-sm" placeholder="42.5">
+                </div>
+                <div>
+                    <label class="block text-xs uppercase tracking-wider text-cyan-neon/80 mb-1">Material Tested</label>
+                    <input type="text" name="materialTested" class="input-scifi w-full rounded p-2 text-sm" placeholder="Element 115">
+                </div>
+                <div>
+                    <label class="block text-xs uppercase tracking-wider text-cyan-neon/80 mb-1">Stability Index (%)</label>
+                    <input type="number" name="stabilityIndex" min="0" max="100" class="input-scifi w-full rounded p-2 text-sm" placeholder="85">
+                </div>
+                <div class="md:col-span-2">
+                    <label class="block text-xs uppercase tracking-wider text-cyan-neon/80 mb-1">Current Status</label>
+                    <select name="status" class="input-scifi w-full rounded p-2 text-sm appearance-none cursor-pointer">
+                        <option value="In Progress" class="bg-slate-800">In Progress</option>
+                        <option value="Stable Levitation" class="bg-slate-800">Stable Levitation</option>
+                        <option value="Field Collapse" class="bg-slate-800">Field Collapse</option>
+                    </select>
+                </div>
+                <div class="md:col-span-2">
+                    <label class="block text-xs uppercase tracking-wider text-cyan-neon/80 mb-1">Field Notes</label>
+                    <textarea name="notes" rows="3" class="input-scifi w-full rounded p-2 text-sm font-mono"></textarea>
+                </div>
+            </div>
+            
+            <div class="pt-4 border-t border-slate-700 flex justify-end">
+                <button type="submit" class="glow-btn px-6 py-2 rounded font-bold uppercase tracking-widest text-sm flex items-center gap-2">
+                    <svg class="w-4 h-4 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    Engage Protocol
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

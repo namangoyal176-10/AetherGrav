@@ -1,0 +1,62 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<div class="max-w-2xl mx-auto">
+    <div class="mb-6 flex items-center gap-3">
+        <a href="/experiments/<%= experiment._id %>" class="text-cyan-neon hover:text-white transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+        </a>
+        <h1 class="text-2xl font-bold text-yellow-400 uppercase tracking-widest drop-shadow-[0_0_8px_rgba(250,204,21,0.8)]">Calibrate Protocol</h1>
+    </div>
+
+    <div class="bg-slate-800/80 border border-yellow-500/30 rounded-lg p-6 relative overflow-hidden">
+        <form action="/experiments/<%= experiment._id %>?_method=PUT" method="POST" class="space-y-5 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div>
+                    <label class="block text-xs uppercase tracking-wider text-yellow-500/80 mb-1">Protocol Title</label>
+                    <input type="text" name="title" value="<%= experiment.title %>" required class="input-scifi w-full rounded p-2 text-sm focus:border-yellow-500 focus:shadow-[0_0_8px_#eab308]">
+                </div>
+                <div>
+                    <label class="block text-xs uppercase tracking-wider text-yellow-500/80 mb-1">Lead Researcher</label>
+                    <input type="text" name="researcherName" value="<%= experiment.researcherName %>" required class="input-scifi w-full rounded p-2 text-sm focus:border-yellow-500 focus:shadow-[0_0_8px_#eab308]">
+                </div>
+                <div>
+                    <label class="block text-xs uppercase tracking-wider text-yellow-500/80 mb-1">Gravity Vector (G)</label>
+                    <input type="number" step="0.1" name="gravityVector" value="<%= experiment.gravityVector %>" class="input-scifi w-full rounded p-2 text-sm focus:border-yellow-500 focus:shadow-[0_0_8px_#eab308]">
+                </div>
+                <div>
+                    <label class="block text-xs uppercase tracking-wider text-yellow-500/80 mb-1">Resonance Freq (GHz)</label>
+                    <input type="number" step="0.01" name="frequencyGHz" value="<%= experiment.frequencyGHz %>" required class="input-scifi w-full rounded p-2 text-sm focus:border-yellow-500 focus:shadow-[0_0_8px_#eab308]">
+                </div>
+                <div>
+                    <label class="block text-xs uppercase tracking-wider text-yellow-500/80 mb-1">Material Tested</label>
+                    <input type="text" name="materialTested" value="<%= experiment.materialTested %>" class="input-scifi w-full rounded p-2 text-sm focus:border-yellow-500 focus:shadow-[0_0_8px_#eab308]">
+                </div>
+                <div>
+                    <label class="block text-xs uppercase tracking-wider text-yellow-500/80 mb-1">Stability Index (%)</label>
+                    <input type="number" name="stabilityIndex" min="0" max="100" value="<%= experiment.stabilityIndex %>" class="input-scifi w-full rounded p-2 text-sm focus:border-yellow-500 focus:shadow-[0_0_8px_#eab308]">
+                </div>
+                <div class="md:col-span-2">
+                    <label class="block text-xs uppercase tracking-wider text-yellow-500/80 mb-1">Current Status</label>
+                    <select name="status" class="input-scifi w-full rounded p-2 text-sm appearance-none cursor-pointer focus:border-yellow-500 focus:shadow-[0_0_8px_#eab308]">
+                        <option value="In Progress" <%= experiment.status === 'In Progress' ? 'selected' : '' %> class="bg-slate-800">In Progress</option>
+                        <option value="Stable Levitation" <%= experiment.status === 'Stable Levitation' ? 'selected' : '' %> class="bg-slate-800">Stable Levitation</option>
+                        <option value="Field Collapse" <%= experiment.status === 'Field Collapse' ? 'selected' : '' %> class="bg-slate-800">Field Collapse</option>
+                    </select>
+                </div>
+                <div class="md:col-span-2">
+                    <label class="block text-xs uppercase tracking-wider text-yellow-500/80 mb-1">Field Notes</label>
+                    <textarea name="notes" rows="3" class="input-scifi w-full rounded p-2 text-sm font-mono focus:border-yellow-500 focus:shadow-[0_0_8px_#eab308]"><%= experiment.notes %></textarea>
+                </div>
+            </div>
+            
+            <div class="pt-4 border-t border-slate-700 flex justify-end">
+                <button type="submit" class="border border-yellow-500 text-yellow-500 hover:bg-yellow-500 hover:text-slate-900 transition-all shadow-[0_0_8px_inset_#eab308] hover:shadow-[0_0_15px_#eab308] px-6 py-2 rounded font-bold uppercase tracking-widest text-sm">
+                    Confirm Calibration
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>
